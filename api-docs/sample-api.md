@@ -1,15 +1,18 @@
-Full example: api-docs/sample-api.md
-# TaskFlow API Reference  
-Base URL: https://api.taskflow.io/v1   
-**Authentication**: Bearer token in Authorization header  --- 
+# TaskFlow API Reference
+
+Base URL: <https://api.taskflow.io/v1>
+
+**Authentication**: Bearer token in Authorization header
+
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | title | string | Yes | Task title (max 255 characters) |
 | due_date | string | No | ISO 8601 date string (YYYY-MM-DD) |
 | priority | string | No | low, medium, or high. Default: medium |
 | assignee_id | integer | No | User ID of the assignee |
-  
-### Example request 
+
+## Example request
+
 ```bash
 curl -X POST https://api.taskflow.io/v1/tasks \
   -H 'Authorization: Bearer YOUR_TOKEN' \
@@ -21,8 +24,9 @@ curl -X POST https://api.taskflow.io/v1/tasks \
     "assignee_id": 42
   }'
 ```
-  
-### Example response (201 Created) 
+
+## Example response (201 Created)
+
 ```json
 {
   "id": 1024,
@@ -34,11 +38,11 @@ curl -X POST https://api.taskflow.io/v1/tasks \
   "created_at": "2025-05-31T10:22:00Z"
 }
 ```
-  
-### Error responses 
+
+## Error responses
+
 | Status | Code | Description |
 | --- | --- | --- |
 | 400 | invalid_field | A required field is missing or malformed |
 | 401 | unauthorized | Token is missing or expired |
 | 422 | validation_error | Due date is in the past |
-
